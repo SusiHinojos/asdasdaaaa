@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Actualizar Boleto</h2>
+<form method="post">{% csrf_token %}
+    <div class="form-row">
+        <div class="form-group col-md-4"><label>Tipo</label><input class="form-control" name="tipo" value="{{ boleto.tipo }}"></div>
+        <div class="form-group col-md-4"><label>Precio</label><input class="form-control" name="precio" value="{{ boleto.precio }}"></div>
+        <div class="form-group col-md-4"><label>Fecha</label><input class="form-control" name="fecha_com" type="date" value="{{ boleto.fecha_com }}"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-6"><label>Método pago</label><input class="form-control" name="metodo_pago" value="{{ boleto.metodo_pago }}"></div>
+        <div class="form-group col-md-6">
+            <label>Cliente</label>
+            <select name="cliente" class="form-control">
+                <option value="">-- Seleccionar cliente --</option>
+                {% for c in clientes %}
+                <option value="{{ c.id_cli }}" {% if boleto.cliente and boleto.cliente.id_cli == c.id_cli %}selected{% endif %}>{{ c.nombre }} {{ c.apellido }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

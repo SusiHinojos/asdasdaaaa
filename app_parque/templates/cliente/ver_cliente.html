@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Listado de Clientes</h2>
+        <a href="{% url 'app_parque:agregar_cliente' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Agregar Cliente
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover shadow">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Completo</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Fecha de Registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cli in clientes %}
+                <tr>
+                    <td>{{ cli.id_cli }}</td>
+                    <td>{{ cli.nombre }} {{ cli.apellido }}</td>
+                    <td>{{ cli.telefono }}</td>
+                    <td>{{ cli.correo }}</td>
+                    <td>{{ cli.fecha_reg|date:"Y-m-d" }}</td>
+                    <td>
+                        <a href="{% url 'app_parque:actualizar_cliente' cli.id_cli %}" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="{% url 'app_parque:borrar_cliente' cli.id_cli %}" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No hay clientes registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

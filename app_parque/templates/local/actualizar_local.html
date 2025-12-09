@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Actualizar Local</h2>
+<form method="post">{% csrf_token %}
+    <div class="form-row">
+        <div class="form-group col-md-6"><label>Nombre</label><input class="form-control" name="nombre" value="{{ local.nombre }}"></div>
+        <div class="form-group col-md-6"><label>Tipo</label><input class="form-control" name="tipo" value="{{ local.tipo }}"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-6"><label>Ubicación</label><input class="form-control" name="ubicacion" value="{{ local.ubicacion }}"></div>
+        <div class="form-group col-md-6"><label>Horario</label><input class="form-control" name="horario" value="{{ local.horario }}"></div>
+    </div>
+    <div class="form-group">
+        <label>Empleado encargado</label>
+        <select name="empleado_encargado" class="form-control">
+            <option value="">-- Ninguno --</option>
+            {% for e in empleados_loc %}
+            <option value="{{ e.id_emp }}" {% if empleado_encargado and empleado_encargado.id_emp == e.id_emp %} selected {% endif %}>{{ e.nombre }} {{ e.apellido }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

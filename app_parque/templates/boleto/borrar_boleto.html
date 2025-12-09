@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5 text-center">
+
+    <h3>¿Seguro que deseas eliminar este boleto?</h3>
+
+    <p>
+        Cliente: <strong>{{ boleto.cliente.nombre }}</strong><br>
+        {% if boleto.atraccion %}
+            Atracción: <strong>{{ boleto.atraccion.nombre }}</strong>
+        {% else %}
+            <span class="text-muted">Sin atracción</span>
+        {% endif %}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a href="{% url 'ver_boleto' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2 class="mb-4"><i class="bi bi-diagram-3"></i> Asignar Empleado</h2>
+
+<div class="card shadow col-md-6 mx-auto">
+  <div class="card-body">
+
+    <form method="POST" class="row g-3">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button class="btn btn-primary w-100">
+        <i class="bi bi-check-circle"></i> Guardar asignación
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

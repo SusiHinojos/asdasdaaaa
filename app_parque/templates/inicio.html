@@ -1,0 +1,22 @@
+{% extends 'base.html' %} 
+{% load static %} 
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h1 class="display-4">¡Bienvenido a la Gestión del Parque!</h1>
+    <p class="lead">
+        Tu herramienta centralizada para administrar atracciones, boletos, personal y más.
+    </p>
+
+    <div class="mt-4">
+        <img src="{% static 'img/parque_img.jpg' %}" 
+             alt="Imagen de un parque de atracciones" 
+             class="img-fluid rounded shadow-lg" 
+             style="max-height: 400px; width: auto;">
+    </div>
+    
+    <p class="mt-5 text-muted">
+        "La diversión empieza aquí."
+    </p>
+</div>
+{% endblock content %}

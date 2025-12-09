@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h2 class="mb-4"><i class="bi bi-pencil-square"></i> Actualizar Cliente</h2>
+
+    <div class="card shadow">
+      <div class="card-body">
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+          <div class="col-md-6">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" name="nombre" value="{{ cliente.nombre }}" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Apellido</label>
+            <input class="form-control" name="apellido" value="{{ cliente.apellido }}" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Teléfono</label>
+            <input class="form-control" name="telefono" value="{{ cliente.telefono }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Correo</label>
+            <input class="form-control" name="correo" type="email" value="{{ cliente.correo }}">
+          </div>
+
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary"><i class="bi bi-save"></i> Guardar cambios</button>
+            <a class="btn btn-secondary" href="{% url 'app_parque:ver_cliente' %}"><i class="bi bi-x-circle"></i> Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

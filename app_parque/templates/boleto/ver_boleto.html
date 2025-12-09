@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Listado de Boletos</h2>
+        <a href="{% url 'app_parque:agregar_boleto' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Registrar Boleto
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover shadow">
+            <thead class="bg-primary text-white">
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Precio</th>
+                    <th>Fecha Compra</th>
+                    <th>Método Pago</th>
+                    <th>Cliente</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bol in boletos %}
+                <tr>
+                    <td>{{ bol.id_bol }}</td>
+                    <td>{{ bol.tipo }}</td>
+                    <td>${{ bol.precio }}</td>
+                    <td>{{ bol.fecha_com|date:"Y-m-d" }}</td>
+                    <td>{{ bol.metodo_pago }}</td>
+                    <td>{{ bol.cliente.nombre }} {{ bol.cliente.apellido }}</td>
+                    <td>
+                        <a href="{% url 'app_parque:actualizar_boleto' bol.id_bol %}" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="{% url 'app_parque:borrar_boleto' bol.id_bol %}" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center">No hay boletos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

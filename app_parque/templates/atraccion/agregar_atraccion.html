@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    {% if atraccion %}
+        <h2 class="text-center mb-4">Editar Atracción</h2>
+    {% else %}
+        <h2 class="text-center mb-4">Agregar Atracción</h2>
+    {% endif %}
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="form-label">Nombre:</label>
+                    <input type="text" name="nombre" class="form-control"
+                            value="{{ atraccion.nombre|default:'' }}" required>
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="form-label">Tipo:</label>
+                    <input type="text" name="tipo" class="form-control"
+                            value="{{ atraccion.tipo|default:'' }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-md-4">
+                    <label class="form-label">Capacidad:</label>
+                    <input type="number" name="capacidad" class="form-control"
+                            value="{{ atraccion.capacidad|default:'' }}" required>
+                </div>
+                <div class="mb-3 col-md-4">
+                    <label class="form-label">Altura mínima (m):</label>
+                    <input type="number" step="0.01" name="altura_min" class="form-control"
+                            value="{{ atraccion.altura_min|default:'' }}" required>
+                </div>
+                <div class="mb-3 col-md-4">
+                    <label class="form-label">Estado:</label>
+                    <input type="text" name="estado" class="form-control"
+                            value="{{ atraccion.estado|default:'' }}" required>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" type="submit">Guardar</button>
+                <a class="btn btn-secondary" href="{% url 'app_parque:ver_atraccion' %}">Cancelar</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

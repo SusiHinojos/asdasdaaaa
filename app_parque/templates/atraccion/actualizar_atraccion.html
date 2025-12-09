@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Actualizar Atracción</h2>
+<form method="post">{% csrf_token %}
+    <div class="form-row">
+        <div class="form-group col-md-6"><label>Nombre</label><input class="form-control" name="nombre" value="{{ atraccion.nombre }}"></div>
+        <div class="form-group col-md-6"><label>Tipo</label><input class="form-control" name="tipo" value="{{ atraccion.tipo }}"></div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-md-4"><label>Capacidad</label><input class="form-control" name="capacidad" value="{{ atraccion.capacidad }}"></div>
+        <div class="form-group col-md-4"><label>Estado</label><input class="form-control" name="estado" value="{{ atraccion.estado }}"></div>
+        <div class="form-group col-md-4"><label>Altura mínima</label><input class="form-control" name="altura_min" value="{{ atraccion.altura_min }}"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Empleado encargado</label>
+        <select name="empleado_encargado" class="form-control">
+            <option value="">-- Ninguno --</option>
+            {% for e in empleados_atr %}
+            <option value="{{ e.id_emp }}" {% if empleado_encargado and empleado_encargado.id_emp == e.id_emp %} selected {% endif %}>{{ e.nombre }} {{ e.apellido }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

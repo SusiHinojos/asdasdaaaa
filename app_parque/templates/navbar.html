@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'app_parque:inicio' %}">
+            <i class="bi bi-house-door-fill"></i> Parque
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="empleadosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-people-fill"></i> Empleados
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="empleadosDropdown">
+                        <li><a class="dropdown-item" href="{% url 'app_parque:ver_empleado' %}">Ver Empleados</a></li>
+                        <li><a class="dropdown-item" href="{% url 'app_parque:agregar_empleado' %}">Agregar Empleado</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="clientesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-lines-fill"></i> Clientes
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="clientesDropdown">
+                        <li><a class="dropdown-item" href="{% url 'app_parque:ver_cliente' %}">Ver Clientes</a></li>
+                        <li><a class="dropdown-item" href="{% url 'app_parque:agregar_cliente' %}">Agregar Cliente</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="atraccionesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-tornado"></i> Atracciones
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="atraccionesDropdown">
+                        <li><a class="dropdown-item" href="{% url 'app_parque:ver_atraccion' %}">Ver Atracciones</a></li>
+                        <li><a class="dropdown-item" href="{% url 'app_parque:agregar_atraccion' %}">Agregar Atracción</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="boletosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-ticket-perforated-fill"></i> Boletos
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="boletosDropdown">
+                        <li><a class="dropdown-item" href="{% url 'app_parque:ver_boleto' %}">Ver Boletos</a></li>
+                        <li><a class="dropdown-item" href="{% url 'app_parque:agregar_boleto' %}">Agregar Boleto</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="localesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-shop"></i> Locales
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="localesDropdown">
+                        <li><a class="dropdown-item" href="{% url 'app_parque:ver_local' %}">Ver Locales</a></li>
+                        <li><a class="dropdown-item" href="{% url 'app_parque:agregar_local' %}">Agregar Local</a></li>
+                    </ul>
+                </li>
+                </ul>
+        </div>
+    </div>
+</nav>

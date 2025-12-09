@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    {% if local %}
+        <h2 class="text-center mb-4">Editar Local</h2>
+    {% else %}
+        <h2 class="text-center mb-4">Agregar Local</h2>
+    {% endif %}
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Nombre:</label>
+                <input type="text" name="nombre" class="form-control"
+                        value="{{ local.nombre|default:'' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Tipo:</label>
+                <select name="tipo" class="form-select" required>
+                    <option value="">Selecciona...</option>
+                    <option value="Restaurante" {% if local.tipo == "Restaurante" %}selected{% endif %}>Restaurante</option>
+                    <option value="Tienda" {% if local.tipo == "Tienda" %}selected{% endif %}>Tienda</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Ubicación:</label>
+                <input type="text" name="ubicacion" class="form-control"
+                        value="{{ local.ubicacion|default:'' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Horario:</label>
+                <input type="text" name="horario" class="form-control"
+                        placeholder="Ej: 10:00 AM - 8:00 PM"
+                        value="{{ local.horario|default:'' }}" required>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" type="submit">Guardar</button>
+                <a class="btn btn-secondary" href="{% url 'app_parque:ver_local' %}">Cancelar</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    {% if cliente %}
+        <h2 class="text-center mb-4">Editar Cliente</h2>
+    {% else %}
+        <h2 class="text-center mb-4">Agregar Cliente</h2>
+    {% endif %}
+
+    <div class="card shadow p-4">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="form-label">Nombre:</label>
+                    <input type="text" name="nombre" class="form-control" value="{{ cliente.nombre|default:'' }}" required>
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="form-label">Apellido:</label>
+                    <input type="text" name="apellido" class="form-control" value="{{ cliente.apellido|default:'' }}" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Teléfono:</label>
+                <input type="text" name="telefono" class="form-control" value="{{ cliente.telefono|default:'' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo:</label>
+                <input type="email" name="correo" class="form-control" value="{{ cliente.correo|default:'' }}" required>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-primary" type="submit">Guardar</button>
+                <a class="btn btn-secondary" href="{% url 'app_parque:ver_cliente' %}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
